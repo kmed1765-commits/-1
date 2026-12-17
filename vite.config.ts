@@ -26,6 +26,7 @@ export default defineConfig(() => {
           const distIndex = path.resolve(distDir, 'index.html');
           const distSingleOut = path.resolve(distDir, 'chisikchango.html');
           const singleHtmlOut = path.resolve(__dirname, 'chisikchango.html');
+          const docsDir = path.resolve(__dirname, 'docs');
           if (fs.existsSync(distIndex)) {
             const html = fs
               .readFileSync(distIndex, 'utf-8')
@@ -33,6 +34,10 @@ export default defineConfig(() => {
             fs.writeFileSync(distIndex, html, 'utf-8');
             fs.writeFileSync(distSingleOut, html, 'utf-8');
             fs.writeFileSync(singleHtmlOut, html, 'utf-8');
+            fs.mkdirSync(docsDir, {recursive: true});
+            fs.writeFileSync(path.resolve(docsDir, 'index.html'), html, 'utf-8');
+            fs.writeFileSync(path.resolve(docsDir, 'chisikchango.html'), html, 'utf-8');
+            fs.writeFileSync(path.resolve(docsDir, '.nojekyll'), '');
           }
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
